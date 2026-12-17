@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070706" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Beyond Properties, immobilier en France. Site en construction — notre nouveau site arrive bientôt."
+    />
+    <title>Beyond Properties — Site en construction</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070706;
+        --ivory: #f6f1e8;
+        --cream: #e8dcc8;
+        --muted: #cfc3b2;
+        --gold: #c6af8b;
+        --gold-deep: #a0793e;
+        --pad-x: clamp(16px, 5vw, 28px);
+        --pad-y: clamp(20px, 4vh, 36px);
+        --safe-t: env(safe-area-inset-top, 0px);
+        --safe-r: env(safe-area-inset-right, 0px);
+        --safe-b: env(safe-area-inset-bottom, 0px);
+        --safe-l: env(safe-area-inset-left, 0px);
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        margin: 0;
+        height: 100%;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding:
+          calc(var(--pad-y) + var(--safe-t))
+          calc(var(--pad-x) + var(--safe-r))
+          calc(var(--pad-y) + var(--safe-b))
+          calc(var(--pad-x) + var(--safe-l));
+        background: var(--bg);
+        color: var(--ivory);
+        font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 48% 40% at 50% 40%, rgba(160, 121, 62, 0.2), transparent 68%),
+          radial-gradient(ellipse 90% 80% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .frame {
+        position: fixed;
+        top: calc(12px + var(--safe-t));
+        right: calc(12px + var(--safe-r));
+        bottom: calc(12px + var(--safe-b));
+        left: calc(12px + var(--safe-l));
+        border: 1px solid rgba(198, 175, 139, 0.32);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .frame::after {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 1px solid rgba(198, 175, 139, 0.14);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(680px, 100%);
+        max-width: 100%;
+        text-align: center;
+        padding: 12px 4px 4px;
+      }
+
+      .logo-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 6px;
+      }
+
+      .logo-wrap::before {
+        content: "";
+        position: absolute;
+        left: 22%;
+        right: 22%;
+        top: 16%;
+        bottom: 8%;
+        background: radial-gradient(ellipse at center, rgba(176, 132, 68, 0.5), transparent 70%);
+        filter: blur(16px);
+        z-index: -1;
+      }
+
+      .logo {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(420px, 86vw);
+        max-height: min(250px, 32vh);
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: min(132px, 40vw);
+        margin: 22px auto 26px;
+      }
+
+      .rule::before,
+      .rule::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+
+      .rule::after {
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .rule span {
+        width: 4px;
+        height: 4px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Cormorant Garamond", Palatino, "Palatino Linotype", "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 8vw, 3.85rem);
+        line-height: 1.08;
+        text-wrap: balance;
+        letter-spacing: 0.015em;
+        color: var(--ivory);
+      }
+
+      .lead {
+        max-width: 26em;
+        margin: 18px auto 0;
+        padding: 0 4px;
+        font-family: "Cormorant Garamond", Palatino, "Palatino Linotype", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+        line-height: 1.4;
+        color: var(--cream);
+        text-wrap: balance;
+      }
+
+      .en {
+        margin: 12px 0 0;
+        font-weight: 300;
+        font-size: clamp(0.75rem, 3.2vw, 0.84rem);
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 0;
+        margin: 34px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .facts li {
+        font-size: clamp(0.58rem, 2.6vw, 0.68rem);
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .facts li:not(:last-child)::after {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 3px;
+        margin: 0 14px 1px 16px;
+        border-radius: 50%;
+        background: var(--gold-deep);
+        vertical-align: middle;
+      }
+
+      .credit {
+        margin: 36px 0 0;
+        color: var(--gold);
+      }
+
+      .credit em {
+        font-family: "Cormorant Garamond", Palatino, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        color: var(--cream);
+        margin-right: 0.35em;
+      }
+
+      .credit span {
+        font-weight: 500;
+        font-size: 0.72rem;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        margin-right: -0.42em;
+      }
+
+      .logo,
+      .rule,
+      h1,
+      .lead,
+      .en,
+      .facts,
+      .credit {
+        animation: rise 0.9s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+      }
+
+      .rule { animation-delay: 0.12s; }
+      h1 { animation-delay: 0.2s; }
+      .lead { animation-delay: 0.3s; }
+      .en { animation-delay: 0.38s; }
+      .facts { animation-delay: 0.48s; }
+      .credit { animation-delay: 0.58s; }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          align-items: flex-start;
+          padding-top: calc(28px + var(--safe-t));
+        }
+
+        main {
+          margin-block: auto;
+          padding-inline: 0;
+        }
+
+        .frame {
+          top: calc(8px + var(--safe-t));
+          right: calc(8px + var(--safe-r));
+          bottom: calc(8px + var(--safe-b));
+          left: calc(8px + var(--safe-l));
+        }
+
+        .logo {
+          max-width: min(340px, 82vw);
+          max-height: min(200px, 28vh);
+        }
+
+        .rule {
+          margin: 16px auto 18px;
+        }
+
+        .facts {
+          margin-top: 26px;
+          gap: 8px 0;
+        }
+
+        .facts li {
+          letter-spacing: 0.16em;
+        }
+
+        .facts li:not(:last-child)::after {
+          margin: 0 10px 1px 12px;
+        }
+
+        .credit {
+          margin-top: 28px;
+        }
+
+        .credit span {
+          letter-spacing: 0.34em;
+          margin-right: -0.34em;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .facts {
+          flex-direction: column;
+          gap: 9px;
+        }
+
+        .facts li:not(:last-child)::after {
+          content: none;
+          margin: 0;
+        }
+      }
+
+      @media (max-height: 740px) {
+        .logo {
+          max-height: min(180px, 26vh);
+        }
+
+        .rule {
+          margin: 12px auto 14px;
+        }
+
+        .lead {
+          margin-top: 12px;
+        }
+
+        .facts {
+          margin-top: 18px;
+        }
+
+        .credit {
+          margin-top: 18px;
+        }
+      }
+
+      @media (max-height: 620px) {
+        body {
+          align-items: flex-start;
+        }
+
+        .logo {
+          max-height: 22vh;
+        }
+
+        h1 {
+          font-size: clamp(1.75rem, 7vw, 2.4rem);
+        }
+
+        .lead {
+          font-size: clamp(0.98rem, 3.6vw, 1.2rem);
+          margin-top: 10px;
+        }
+
+        .en {
+          margin-top: 8px;
+        }
+      }
+
+      @media (orientation: landscape) and (max-height: 500px) {
+        body {
+          align-items: flex-start;
+          padding-block: calc(14px + var(--safe-t)) calc(14px + var(--safe-b));
+        }
+
+        .frame {
+          display: none;
+        }
+
+        .logo {
+          max-height: 38vh;
+          max-width: min(280px, 45vw);
+        }
+
+        .rule {
+          margin: 10px auto 12px;
+        }
+
+        .facts {
+          flex-direction: row;
+          flex-wrap: wrap;
+          margin-top: 14px;
+        }
+
+        .facts li:not(:last-child)::after {
+          content: "";
+          margin: 0 10px 1px 12px;
+        }
+
+        .credit {
+          margin-top: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo,
+        .rule,
+        h1,
+        .lead,
+        .en,
+        .facts,
+        .credit {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" aria-hidden="true"></div>
+    <main>
+      <div class="logo-wrap">
+        <img
+          class="logo"
+          src="assets/logo.png"
+          alt="Beyond Properties"
+          width="723"
+          height="448"
+        />
+      </div>
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <h1>Site en construction</h1>
+      <p class="lead">Nous préparons quelque chose à la hauteur de nos propriétés.</p>
+      <p class="en" lang="en">A new website is on its way.</p>
+      <ul class="facts">
+        <li>France</li>
+        <li>Immobilier</li>
+        <li>Bientôt en ligne</li>
+      </ul>
+      <p class="credit"><em>by</em> <span>Roytech</span></p>
+    </main>
+  </body>
+</html>
